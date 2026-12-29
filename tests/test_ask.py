@@ -49,6 +49,12 @@ def test_a_good_model_reply_is_used(monkeypatch):
     assert ask_model("Flu rate?") == Plan(action="rate", **FLU)
 
 
+def test_a_question_that_only_partly_fits_is_refused(monkeypatch):
+    plan = {"action": "count", **FLU, "status": "overdue", "left_out": "rural"}
+    model_says(monkeypatch, json.dumps(plan))
+    assert ask_model("How many rural patients need a flu shot?") == REFUSE
+
+
 def people(n):
     """One person was vaccinated long ago, so the feed is not empty."""
     shot = {
