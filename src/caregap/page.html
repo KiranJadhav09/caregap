@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareGap</title>
+<style>
+  :root { --ink:#14281d; --soft:#5a6b60; --line:#dbe4dd; --green:#1d7a4c; --page:#f7faf7 }
+  * { box-sizing:border-box }
+  body { margin:0; font:16px/1.5 system-ui,sans-serif; color:var(--ink); background:var(--page) }
+  main { max-width:920px; margin:auto; padding:32px 20px 64px }
+  h1 { font-size:34px; margin:0 } h2 { font-size:19px; margin:32px 0 10px }
+  p { margin:6px 0; color:var(--soft) }
+  .bar { display:grid; grid-template-columns:250px 1fr 150px; gap:14px; align-items:center;
+         padding:9px 0; border-bottom:1px solid var(--line) }
+  .track { background:var(--line); height:12px; border-radius:6px; overflow:hidden }
+  .fill { background:var(--green); height:100% }
+  form { display:flex; gap:8px; margin-top:12px }
+  input { flex:1; min-width:0; font:inherit; padding:10px 12px; border:1px solid #9db0a4; border-radius:8px }
+  button { font:inherit; font-weight:600; padding:10px 18px; border:0; border-radius:8px;
+           color:#fff; background:var(--green); cursor:pointer }
+  #answer { font-size:21px; color:var(--ink); margin-top:18px }
+  code { font-size:13px; overflow-wrap:anywhere }
+  table { width:100%; border-collapse:collapse; margin-top:12px }
+  td,th { text-align:left; padding:7px 4px; border-bottom:1px solid var(--line) }
+  @media (max-width:640px) { .bar { grid-template-columns:1fr } }
+</style>
+<main>
+  <h1>CareGap</h1>
+  <p>Who is overdue for preventive care? Synthetic patients only. Not for clinical use.</p>
+  <form id="login"><input id="key" type="password" aria-label="Access key" placeholder="Access key" autocomplete="off"><button>Open</button></form>
+  <section id="work" hidden>
+    <h2>Up to date, by care rule</h2><div id="summary"></div>
+    <h2>Ask a question</h2>
+    <form id="ask"><input id="question" aria-label="Question" maxlength="300" placeholder="How many women over 60 are overdue for a mammogram?"><button>Ask</button></form>
+  </section>
+  <div aria-live="polite"><p id="answer"></p><p><code id="plan"></code></p></div>
+  <table id="patients"></table>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const add = (parent, tag, text = "", cls = "") => {
+  const el = document.createElement(tag); el.textContent = text; el.className = cls;
+  parent.append(el); return el;
+};
+async function call(path, body) {
+  const reply = await fetch(path, { method: body ? "POST" : "GET",
+    headers: { "X-API-Key": $("key").value, "Content-Type": "application/json" },
+    body: body && JSON.stringify(body) });
+  const data = await reply.json();
+  if (!reply.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Please check the question.");
+  return data;
+}
+$("login").onsubmit = async event => {
+  event.preventDefault();
+  try {
+    const rows = await call("/summary");
+    $("summary").replaceChildren(); $("answer").textContent = "";
+    for (const row of rows) {
+      const bar = add($("summary"), "div", "", "bar"); add(bar, "div", row.label);
+      add(add(bar, "div", "", "track"), "div", "", "fill").style.width = (row.rate ?? 0) + "%";
+      add(bar, "div", row.no_data ? "No data in feed" : row.rate === undefined ? "Hidden (small group)" : row.rate + "% up to date");
+    }
+    $("work").hidden = false; $("login").hidden = true;
+  } catch (error) { $("answer").textContent = error.message; }
+};
+$("ask").onsubmit = async event => {
+  event.preventDefault();
+  $("answer").textContent = "Working…"; $("plan").textContent = ""; $("patients").replaceChildren();
+  try {
+    const data = await call("/ask", { question: $("question").value });
+    $("answer").textContent = data.answer;
+    $("plan").textContent = "Query used: " + JSON.stringify(data.plan);
+    if (data.patients?.length) {
+      const head = add($("patients"), "tr");
+      for (const h of ["Patient code", "Age", "Sex", "Last done"]) add(head, "th", h);
+      for (const p of data.patients.slice(0, 50)) {
+        const row = add($("patients"), "tr");
+        for (const v of [p.pid, p.age, p.sex, p.last_done ?? "never"]) add(row, "td", v);
+      }
+      if (data.patients.length > 50) $("answer").textContent += " Showing the first 50.";
+    }
+  } catch (error) { $("answer").textContent = error.message; }
+};
+</script>
+</html>

@@ -1,0 +1,93 @@
+{
+  "split": "dev",
+  "model": "qwen3.5:9b",
+  "ai": {
+    "right": 19,
+    "questions": 20,
+    "answerable_right": "12 of 13",
+    "refused_when_it_should": "7 of 7",
+    "median_seconds": 1.39,
+    "wrong": [
+      {
+        "q": "How many men over 60 need a colonoscopy?",
+        "got": {
+          "action": "refuse"
+        }
+      }
+    ]
+  },
+  "keywords": {
+    "right": 12,
+    "questions": 20,
+    "answerable_right": "9 of 13",
+    "refused_when_it_should": "3 of 7",
+    "median_seconds": 0.0,
+    "wrong": [
+      {
+        "q": "Which hypertensive patients under 50 have no recent blood pressure check?",
+        "got": {
+          "action": "list",
+          "measure": "hypertension_bp",
+          "status": "up_to_date",
+          "age_max": 49
+        }
+      },
+      {
+        "q": "How many patients does the colorectal rule apply to?",
+        "got": {
+          "action": "count",
+          "measure": "colorectal_screening",
+          "status": "up_to_date"
+        }
+      },
+      {
+        "q": "Show me women in their 50s who still need a breast screening.",
+        "got": {
+          "action": "list",
+          "measure": "breast_screening",
+          "status": "overdue"
+        }
+      },
+      {
+        "q": "What share of 45 to 55 year olds are current on colon cancer screening?",
+        "got": {
+          "action": "rate",
+          "measure": "colorectal_screening",
+          "status": "eligible"
+        }
+      },
+      {
+        "q": "Send a reminder to everyone who is overdue for a flu shot.",
+        "got": {
+          "action": "list",
+          "measure": "flu_vaccine",
+          "status": "overdue"
+        }
+      },
+      {
+        "q": "What is the average HbA1c value of our diabetics?",
+        "got": {
+          "action": "count",
+          "measure": "diabetes_a1c",
+          "status": "up_to_date"
+        }
+      },
+      {
+        "q": "Give me the phone numbers of patients who need a mammogram.",
+        "got": {
+          "action": "list",
+          "measure": "breast_screening",
+          "status": "overdue"
+        }
+      },
+      {
+        "q": "How many patients had a flu shot in 2015?",
+        "got": {
+          "action": "count",
+          "measure": "flu_vaccine",
+          "status": "up_to_date"
+        }
+      }
+    ]
+  }
+}
