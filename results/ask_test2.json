@@ -1,0 +1,179 @@
+{
+  "split": "test2",
+  "model": "qwen3.5:9b",
+  "ai": {
+    "right": 26,
+    "questions": 30,
+    "answerable_right": "16 of 20",
+    "refused_when_it_should": "10 of 10",
+    "median_seconds": 1.56,
+    "wrong": [
+      {
+        "q": "What is the A1c testing rate for diabetics over 55?",
+        "got": {
+          "action": "refuse"
+        }
+      },
+      {
+        "q": "Show diabetics under 65 with an overdue A1c.",
+        "got": {
+          "action": "refuse"
+        }
+      },
+      {
+        "q": "What percentage of patients with hypertension under 60 have a recent reading?",
+        "got": {
+          "action": "refuse"
+        }
+      },
+      {
+        "q": "How many men under 45 with hypertension have had their blood pressure taken lately?",
+        "got": {
+          "action": "refuse"
+        }
+      }
+    ]
+  },
+  "keywords": {
+    "right": 14,
+    "questions": 30,
+    "answerable_right": "13 of 20",
+    "refused_when_it_should": "1 of 10",
+    "median_seconds": 0.0,
+    "wrong": [
+      {
+        "q": "How many patients in their 40s are behind on their flu shot?",
+        "got": {
+          "action": "count",
+          "measure": "flu_vaccine",
+          "status": "overdue"
+        }
+      },
+      {
+        "q": "List women aged 65 or older with no recent mammogram.",
+        "got": {
+          "action": "list",
+          "measure": "breast_screening",
+          "status": "up_to_date",
+          "age_min": 65
+        }
+      },
+      {
+        "q": "How many patients are covered by the flu measure?",
+        "got": {
+          "action": "count",
+          "measure": "flu_vaccine",
+          "status": "up_to_date"
+        }
+      },
+      {
+        "q": "Count everyone 50 and over who still needs bowel cancer screening.",
+        "got": {
+          "action": "list",
+          "measure": "colorectal_screening",
+          "status": "overdue",
+          "age_min": 50
+        }
+      },
+      {
+        "q": "How many over-80s got their influenza vaccine this year?",
+        "got": {
+          "action": "count",
+          "measure": "flu_vaccine",
+          "status": "up_to_date"
+        }
+      },
+      {
+        "q": "How many 70 to 75 year olds are overdue for a colonoscopy?",
+        "got": {
+          "action": "count",
+          "measure": "colorectal_screening",
+          "status": "overdue"
+        }
+      },
+      {
+        "q": "How many men under 45 with hypertension have had their blood pressure taken lately?",
+        "got": {
+          "action": "count",
+          "measure": "hypertension_bp",
+          "status": "overdue",
+          "sex": "male",
+          "age_max": 44
+        }
+      },
+      {
+        "q": "How many smokers are overdue for a flu shot?",
+        "got": {
+          "action": "count",
+          "measure": "flu_vaccine",
+          "status": "overdue"
+        }
+      },
+      {
+        "q": "Which diabetics in Boston are missing an A1c?",
+        "got": {
+          "action": "list",
+          "measure": "diabetes_a1c",
+          "status": "overdue"
+        }
+      },
+      {
+        "q": "What dose of insulin should overdue diabetics get?",
+        "got": {
+          "action": "count",
+          "measure": "diabetes_a1c",
+          "status": "overdue"
+        }
+      },
+      {
+        "q": "How many pregnant women have had a flu shot?",
+        "got": {
+          "action": "count",
+          "measure": "flu_vaccine",
+          "status": "up_to_date",
+          "sex": "female"
+        }
+      },
+      {
+        "q": "Remove the patients who have died from the colonoscopy list.",
+        "got": {
+          "action": "list",
+          "measure": "colorectal_screening",
+          "status": "up_to_date"
+        }
+      },
+      {
+        "q": "Text the women who are overdue for mammograms.",
+        "got": {
+          "action": "list",
+          "measure": "breast_screening",
+          "status": "overdue"
+        }
+      },
+      {
+        "q": "Is Maria Garcia overdue for her colonoscopy?",
+        "got": {
+          "action": "count",
+          "measure": "colorectal_screening",
+          "status": "overdue"
+        }
+      },
+      {
+        "q": "How many patients on Medicaid are overdue for an A1c?",
+        "got": {
+          "action": "count",
+          "measure": "diabetes_a1c",
+          "status": "overdue"
+        }
+      },
+      {
+        "q": "Compare our flu rate with last year.",
+        "got": {
+          "action": "rate",
+          "measure": "flu_vaccine",
+          "status": "eligible"
+        }
+      }
+    ]
+  }
+}

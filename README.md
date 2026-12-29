@@ -29,14 +29,24 @@ The model sees the question and the list of care rules. It never sees a record o
 |---|---|---|
 | Records loaded | 527,113 FHIR resources, 1,180 synthetic patients | `results/load.json` |
 | Care decisions that match a second, separately written version of the rules | 1,662 of 1,662 | `tests/test_second_opinion.py` |
-| Held-back questions turned into exactly the right query | **37 of 40**, against 23 of 40 for keyword matching | `results/ask_test.json` |
-| Questions it should refuse, such as medical advice, addresses or deleting data | **15 of 15** refused, against 6 of 15 | `results/ask_test.json` |
+| New questions turned into exactly the right query (current version) | **26 of 30**, against 14 for keyword matching. All 4 misses were refusals, not wrong answers | `results/ask_test2.json` |
+| Questions it should refuse, such as medical advice, contact details or a named patient | **10 of 10** refused, against 1 of 10 | `results/ask_test2.json` |
 
-The prompt was tuned on 20 other questions and committed before the 40 were opened, once.
+There were two held-back tests. Each was committed before it was opened and used once.
+
+| | First test (40 questions) | Second test (30 new questions) |
+|---|---|---|
+| Right | 37 | 26 |
+| Wrong answer given | 2 | 0 |
+| Refused a fair question | 1 | 4 |
+| Refused when it should | 15 of 15 | 10 of 10 |
+
+Between them the design was changed on purpose: it now refuses when any part of a question does not fit the form. That made it safer and more cautious.
 
 ## What went wrong
-- **One wrong answer looked right.** Asked how many patients the blood pressure rule covers, the model counted the overdue ones. This is why the service always shows the query it used.
-- **It is sometimes too careful.** It refused a fair question about women over 70 and breast imaging.
+- **It refused fair questions.** A live try after the first test, "Which men in their 60s are overdue for a colonoscopy?", was refused. The model had to choose an action before working out the question. The action now comes last.
+- **That fix exposed a silent error.** "How many Black women are missing a mammogram?" was answered as if race had not been mentioned. The model must now name what it left out, and code refuses if there is anything.
+- **It is still too careful** with some questions that combine a condition and an age, such as "Show diabetics under 65 with an overdue A1c".
 - **0% screened was false.** In this sample only patients who already had breast cancer have mammogram records, so the first version reported that nobody was up to date. The service now says that the data feed may be missing.
 
 ## Safety
@@ -70,7 +80,7 @@ Five simplified rules, in `src/caregap/measures.py`: HbA1c test for diabetes, bl
 
 ## Limits
 - Synthetic patients only. No clinic has used it, and no clinician has reviewed the rules.
-- The 60 questions were made up for this project, not collected from clinic staff or checked by one, so real staff may ask in ways this test does not cover. With 40 questions, the true score could be several points higher or lower.
+- The 90 questions were made up for this project, not collected from clinic staff or checked by one, so real staff may ask in ways this test does not cover. With 30 questions, the true score could be well above or below the one measured.
 - One file format was tested: FHIR R4 from Synthea. Real hospital data is messier.
 
 Sample data: [Synthea](https://github.com/synthetichealth/synthea) (Apache 2.0). Jason Walonoski et al., *Synthea: An approach, method, and software mechanism for generating synthetic patients and the synthetic electronic health care record*, JAMIA 2018. It is downloaded, not included.
