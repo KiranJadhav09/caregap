@@ -86,8 +86,3 @@ Five simplified rules, in `src/caregap/measures.py`: HbA1c test for diabetes, bl
 Sample data: [Synthea](https://github.com/synthetichealth/synthea) (Apache 2.0). Jason Walonoski et al., *Synthea: An approach, method, and software mechanism for generating synthetic patients and the synthetic electronic health care record*, JAMIA 2018. It is downloaded, not included.
 
 **For demonstration only. Not for clinical use.**
-
-## More projects
-- [BijakVidhi](https://github.com/KiranJadhav09/bijakvidhi): turns messy invoice exports into valid European e-invoices
-- [Redline](https://github.com/KiranJadhav09/redline): finds and tests what companies change in their yearly risk reports
-- [Highwater](https://github.com/KiranJadhav09/highwater): two-day outlook for which rivers may rise
