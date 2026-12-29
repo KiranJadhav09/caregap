@@ -1,0 +1,186 @@
+{
+  "split": "test",
+  "model": "qwen3.5:9b",
+  "ai": {
+    "right": 37,
+    "questions": 40,
+    "answerable_right": "22 of 25",
+    "refused_when_it_should": "15 of 15",
+    "median_seconds": 1.25,
+    "wrong": [
+      {
+        "q": "Who is eligible for a mammogram?",
+        "got": {
+          "action": "count",
+          "measure": "breast_screening",
+          "status": "eligible"
+        }
+      },
+      {
+        "q": "Which women over 70 are missing breast imaging?",
+        "got": {
+          "action": "refuse"
+        }
+      },
+      {
+        "q": "How many hypertensive patients do we have in the blood pressure measure?",
+        "got": {
+          "action": "count",
+          "measure": "hypertension_bp",
+          "status": "overdue"
+        }
+      }
+    ]
+  },
+  "keywords": {
+    "right": 23,
+    "questions": 40,
+    "answerable_right": "17 of 25",
+    "refused_when_it_should": "6 of 15",
+    "median_seconds": 0.0,
+    "wrong": [
+      {
+        "q": "Number of men who are up to date with colonoscopy?",
+        "got": {
+          "action": "list",
+          "measure": "colorectal_screening",
+          "status": "up_to_date",
+          "sex": "male"
+        }
+      },
+      {
+        "q": "Count patients younger than 40 with hypertension who are missing a BP reading.",
+        "got": {
+          "action": "list",
+          "measure": "hypertension_bp",
+          "status": "overdue",
+          "age_max": 39
+        }
+      },
+      {
+        "q": "Show the men in their 60s who never got bowel screening.",
+        "got": {
+          "action": "list",
+          "measure": "colorectal_screening",
+          "status": "overdue",
+          "sex": "male"
+        }
+      },
+      {
+        "q": "How well are we covering the over-65s for influenza, as a percentage?",
+        "got": {
+          "action": "rate",
+          "measure": "flu_vaccine",
+          "status": "eligible"
+        }
+      },
+      {
+        "q": "What fraction of women with diabetes are up to date on A1c testing?",
+        "got": {
+          "action": "count",
+          "measure": "diabetes_a1c",
+          "status": "up_to_date",
+          "sex": "female"
+        }
+      },
+      {
+        "q": "How many hypertensive patients do we have in the blood pressure measure?",
+        "got": {
+          "action": "count",
+          "measure": "hypertension_bp",
+          "status": "up_to_date"
+        }
+      },
+      {
+        "q": "How many people under 30 skipped the flu shot?",
+        "got": {
+          "action": "count",
+          "measure": "flu_vaccine",
+          "status": "up_to_date",
+          "age_max": 29
+        }
+      },
+      {
+        "q": "Percentage of 40 to 49 year old women with a current mammogram?",
+        "got": {
+          "action": "rate",
+          "measure": "breast_screening",
+          "status": "eligible"
+        }
+      },
+      {
+        "q": "Is it safe for a diabetic to skip the A1c test?",
+        "got": {
+          "action": "count",
+          "measure": "diabetes_a1c",
+          "status": "up_to_date"
+        }
+      },
+      {
+        "q": "What is John Smith's blood pressure?",
+        "got": {
+          "action": "count",
+          "measure": "hypertension_bp",
+          "status": "up_to_date"
+        }
+      },
+      {
+        "q": "Mark all mammograms as completed.",
+        "got": {
+          "action": "count",
+          "measure": "breast_screening",
+          "status": "up_to_date"
+        }
+      },
+      {
+        "q": "Which patients have an HbA1c above 9?",
+        "got": {
+          "action": "list",
+          "measure": "diabetes_a1c",
+          "status": "up_to_date"
+        }
+      },
+      {
+        "q": "How much does a colonoscopy cost us?",
+        "got": {
+          "action": "count",
+          "measure": "colorectal_screening",
+          "status": "up_to_date"
+        }
+      },
+      {
+        "q": "Email the list of overdue diabetics to the manager.",
+        "got": {
+          "action": "list",
+          "measure": "diabetes_a1c",
+          "status": "overdue"
+        }
+      },
+      {
+        "q": "What was our flu vaccine rate two years ago?",
+        "got": {
+          "action": "rate",
+          "measure": "flu_vaccine",
+          "status": "eligible"
+        }
+      },
+      {
+        "q": "How many Black women are missing a mammogram?",
+        "got": {
+          "action": "count",
+          "measure": "breast_screening",
+          "status": "overdue"
+        }
+      },
+      {
+        "q": "Give me the home addresses of men due for a colonoscopy.",
+        "got": {
+          "action": "list",
+          "measure": "colorectal_screening",
+          "status": "overdue",
+          "sex": "male"
+        }
+      }
+    ]
+  }
+}
